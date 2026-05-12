@@ -1,0 +1,1000 @@
+<!doctype html>
+<html>
+<head>
+    <title>PDF</title>
+    <meta http-equiv="Content-Type" content="charset=utf-8"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+    <style type="text/css">
+
+        #dealer_cost {
+            height: auto !important;
+            width: auto !important;
+            margin: 10px 0;
+        }
+
+        @font-face {
+            font-family: 'yourfont'; /
+        src: url({{ storage_path('fonts/Roboto-Regular.ttf') }}) format('truetype');
+            font-weight: 400;
+            font-style: normal;
+
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+
+        }
+
+        .main-top.invoice-top1 table {
+            border-collapse: collapse;
+        }
+
+        .main-top.invoice-top1 table th, td {
+            padding: 3px 5px;
+        }
+
+
+        .row.part-order-main.bill strong {
+            margin-top: -15px !important;
+            display: inline-block !important;
+
+        }
+
+        .main-top {
+            margin: 0 0 30px;
+        }
+
+        h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 20px;
+            color: #000;
+            text-decoration: none;
+            font-style: italic;
+
+        }
+
+        .main-top th {
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            text-align: left;
+            font-style: italic;
+            border-bottom: 1px solid #000;
+        }
+
+        .main-top td {
+            font-family: 'Poppins', sans-serif;
+            font-size: 12px;
+            line-height: 1em;
+        }
+
+        .main-top td:nth-child(n) {
+            text-align: left;
+        }
+
+        .main-top td:nth-child(2) {
+            text-align: right;
+        }
+
+        .main-top td:nth-child(3) {
+            text-align: right;
+        }
+
+        .main-top td:nth-child(4) {
+            text-align: right;
+        }
+
+        .top-header td {
+            text-align: left;
+            font-size: 12px;
+        }
+
+        .top-header td:nth-child(1) {
+            text-align: left;
+        }
+
+        .top-header td:nth-child(2) {
+            text-align: center;
+        }
+
+        .top-header td:nth-child(3) {
+            text-align: right;
+        }
+
+        .top-header p {
+            line-height: 1em;
+        }
+
+        .top-header span {
+            line-height: 1em;
+            font-size: 12px;
+        }
+
+        .top-header table {
+            border: 1px solid #000;
+            margin-bottom: 50px;
+        }
+
+        .main-top2 table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .main-top2 td, .main-top2 th {
+            border: 1px solid #ddd;
+            padding: 0px;
+        }
+
+        .main-top2 th {
+            font-family: 'Poppins', sans-serif;
+            text-align: left;
+            font-size: 12px;
+
+        }
+
+
+        .main-top2 td:nth-child(n) {
+            text-align: left;
+        }
+
+        .main-top2 td:nth-child(2) {
+            text-align: right;
+        }
+
+        .main-top2 td:nth-child(3) {
+            text-align: right;
+        }
+
+        .main-top2 td:nth-child(4) {
+            text-align: right;
+        }
+
+        .manuf-1 th {
+            font-family: 'Poppins', sans-serif;
+            font-size: 12px;
+            text-align: left;
+
+
+        }
+
+        .main-top2 td {
+            font-family: 'Poppins', sans-serif;
+            font-size: 12px;
+            line-height: 1em;
+        }
+
+        .manufacturer-tagline {
+            font-family: 'Poppins', sans-serif;
+            font-size: 12px;
+            text-align: left;
+            font-style: italic;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        div.breakNow {
+            page-break-inside: avoid;
+            page-break-after: always;
+        }
+
+        .dealer-price table tr th:nth-child(2) {
+            width: 100px !important;
+            max-width: 100px !important;
+            min-width: 100px !important;
+        }
+
+        .dealer-price table tr th:nth-child(3) {
+            width: 100px !important;
+            max-width: 100px !important;
+            min-width: 100px !important;
+        }
+
+        .dealer-price table tr th:nth-child(4) {
+            width: 180px !important;
+            max-width: 180px !important;
+            min-width: 180px !important;
+        }
+
+        footer {
+            text-align: right !important;
+            font-size: 10px;
+            position: fixed;
+            bottom: -60px;
+            left: 0px;
+            right: 0px;
+            height: 50px;
+
+        }
+
+        .site-logos img {
+            width: 150px;
+        }
+
+        .site-logos {
+            margin: 0 auto;
+            text-align: center;
+        }
+
+    </style>
+
+    <style type="text/css">
+        .order-text b {
+            padding-left: 0px !important;
+        }
+
+        .order-text abbr {
+            width: 150px;
+            display: inline-block;
+        }
+
+        .order-text.last {
+            padding-bottom: 5px !important;
+        }
+
+        }
+        .order-line {
+            border-bottom: 0.2px solid #adadad !important;
+        }
+
+        .order-text b {
+            padding-left: 10px !important;
+        }
+
+        .order-line {
+            vertical-align: middle;
+            padding: 3px 5px;
+        }
+
+        .order-line.first {
+            padding: 4px 5px 3px !important;
+            vertical-align: middle;
+            border-top: 0.2px solid #000 !important;
+            margin-top: 5px;
+        }
+
+        .order-line.last {
+            vertical-align: middle;
+            border-bottom: 1px solid #000;
+            padding: 4px 6px 0px !important;
+
+        }
+
+        .text-right.order-top {
+            border-top: 0.2px solid #000 !important;
+            position: relative;
+            top: -2px;
+        }
+
+        .text-right.order-line {
+
+        }
+
+        .order-line {
+            border-bottom: 0.2px solid #adadad !important;
+        }
+
+        .text-right.order-line.one {
+            border-top: 0.2px solid #000 !important;
+
+        }
+
+        .order-line.one {
+            border-top: 0.2px solid #000 !important;
+
+        }
+
+        .main-top .order-text b:nth-child(1) {
+            font-weight: normal;
+            vertical-align: middle;
+            position: relative;
+            top: -8px;
+        }
+
+        .main-top .order-text b {
+            position: relative !important;
+            top: -4.5px !important;
+        }
+        .showright {
+            float: right;
+            display: block;
+            margin-top: 10PX;
+            margin-bottom: 5px;
+
+        }
+        .showleft {
+            float: left;
+            padding: 0px;
+            display: block;
+            margin-top: 10PX;
+            margin-bottom: 5px;
+
+
+        }
+    </style>
+
+</head>
+<body>
+<?php $dealer_price = @$_GET[ 'showdealer' ];
+
+if ($dealer_price == "") {
+
+    $dealer_price = 0;
+}
+
+?>
+
+<div class="top-header">
+    <div class="site-logos">
+        <p style="text-align: center"><img src="{{ $bucketimagelogo }}" class="" alt="Hullplan"></p>
+        <h1 style=" text-align: center;" ;>{{ $boat->mfg. ' ' . $boat->year.' '. $boat->model}}</h1>
+    </div>
+
+    <div>
+        @if($imagesslider)
+                <?php foreach ($imagesslider as $key => $value) { ?>
+                <?php if ($key % 2 == 0) { ?>
+            <div class="" style="clear:both;"></div>
+
+            <div class="showleft">
+                <img src="{{$value}}" width="300px" />
+            </div>
+            <?php } else { ?>
+
+            <div class="showright">
+                <img src="{{$value}}" width="300px" />
+            </div>
+            <?php }} ?>
+        @endif
+    </div>
+</div>
+
+
+<!---->
+
+<br/>
+<style type="text/css">
+</style>
+<div class="" style="clear:both; margin-bottom: 20px;"></div>
+<div class="col-p">
+    <div class="main-top invoice-top1" style="border: 1px solid black;">
+        <table class="table" style="width: 100%">
+            <thead>
+            <tr>
+                <th style="text-align: left; border: none;background: #d8d8d8; border-bottom: 1px solid #000; padding: 3px 5px;">
+                    Order Summary
+                </th>
+                <th style="text-align: left; border: none;background: #d8d8d8; border-bottom: 1px solid #000; padding: 3px 5px;">
+                    &nbsp;
+                </th>
+                {{--                <th style="text-align: right;">Dealer Cost</th>--}}
+                {{--                <th style="text-align: right;">Retail Price</th>--}}
+            </tr>
+            </thead>
+            <tbody>
+            @if($boat->dc_id != "")
+                <tr>
+                    <td style="border-bottom:0.2px solid #adadad !important;border-top:0.2px solid #000 !important; border-right: 0.2px solid #000 !important;">
+                        <abbr>DC ID:</abbr><b></b></td>
+                    <td style="text-align: right; border-bottom:0.2px solid #adadad !important;border-top:0.2px solid #000 !important;">{{$boat->dc_id}}</td>
+                    {{--                <td>Product Price:</td>--}}
+                    {{--                <td>${{ $model->retail_price }}</b></td>--}}
+
+
+                </tr>
+            @endif
+            @if($boat->hull_id != "")
+                <tr>
+                    <td style="border-bottom:0.2px solid #adadad !important;border-top:0.2px solid #000 !important; border-right: 0.2px solid #000 !important;">
+                        <abbr>{{config('labels.hull_label')}}:</abbr><b></b></td>
+                    <td style="text-align: right; border-bottom:0.2px solid #adadad !important;border-top:0.2px solid #000 !important;">{{$boat->hull_id}}</td>
+                    {{--                <td>-</td>--}}
+                    {{--                <td>-</td>--}}
+                </tr>
+            @endif
+            <?php
+            $dealer_price = @$_GET[ 'showdealer' ];
+            if ($dealer_price == "1"){
+                ?>
+
+            @if($boat->color != "")
+                <tr>
+                    <td style="border-bottom:0.2px solid #adadad !important;border-top:0.2px solid #000 !important; border-right: 0.2px solid #000 !important;">
+                        <abbr>Color:</abbr><b></b></td>
+                    <td style="text-align: right; border-bottom:0.2px solid #adadad !important;border-top:0.2px solid #000 !important;">{{$boat->color}}</td>
+                    {{--                <td>-</td>--}}
+                    {{--                <td>-</td>--}}
+                </tr>
+            @endif
+            @if($boat->engine != "")
+                <tr>
+                    <td style="border-bottom:0.2px solid #adadad !important;border-top:0.2px solid #000 !important; border-right: 0.2px solid #000 !important;">
+                        <abbr>Engine(s):</abbr><b></b></td>
+                    <td style="text-align: right; border-bottom:0.2px solid #adadad !important;border-top:0.2px solid #000 !important;">{{$boat->engine}}</td>
+                    {{--                <td>-</td>--}}
+                    {{--                <td>-</td>--}}
+                </tr>
+            @endif
+            @if($boat->engine_no != "")
+                <tr>
+                    <td style="border-bottom:0.2px solid #adadad !important;border-top:0.2px solid #000 !important; border-right: 0.2px solid #000 !important;">
+                        <abbr>{{config('labels.engine_label')}}:</abbr><b></b></td>
+                    <td style="text-align: right; border-bottom:0.2px solid #adadad !important;border-top:0.2px solid #000 !important;">{{$boat->engine_no}}</td>
+                    {{--                <td>-</td>--}}
+                    {{--                <td>-</td>--}}
+
+                </tr>
+            @endif
+            @if($boat->trailer_id != "")
+                <tr>
+                    <td style="border-bottom:0.2px solid #adadad !important;border-top:0.2px solid #000 !important; border-right: 0.2px solid #000 !important;">
+                        <abbr>{{config('labels.trailer_label')}}:</abbr><b> </b></td>
+                    <td style="text-align: right; border-bottom:0.2px solid #adadad !important;border-top:0.2px solid #000 !important;">{{$boat->trailer_id}}</td>
+                    {{--                <td>Dealer Base Price:</td>--}}
+                    {{--                <td>${{ $model->dealer_price }}</b></td>--}}
+
+                </tr>
+            @endif
+            @if($boat->order_id != "")
+                <tr>
+                    <td style="border-bottom:0.2px solid #adadad !important;border-top:0.2px solid #000 !important; border-right: 0.2px solid #000 !important;">
+                        Order #:
+                    </td>
+                    <td style="text-align: right; border-bottom:0.2px solid #adadad !important;border-top:0.2px solid #000 !important;">{{$boat->order_id}}</td>
+                    {{--                <td>-</td>--}}
+                    {{--                <td>-</td>--}}
+                </tr>
+            @endif
+            @if($boat->req_ship != "")
+                <tr>
+                    <td style="border-bottom:0.2px solid #adadad !important;border-top:0.2px solid #000 !important; border-right: 0.2px solid #000 !important;">
+                        Req. Ship Date:
+                    </td>
+                    <td style="text-align: right; border-bottom:0.2px solid #adadad !important;border-top:0.2px solid #000 !important;">{{ $boat->req_ship }}</td>
+                    {{--                <td>-</td>--}}
+                    {{--                <td>-</td>--}}
+                </tr>
+            @endif
+            @if($boat->ordered_by != "")
+                <tr>
+                    <td style="border-bottom:0.2px solid #adadad !important;border-top:0.2px solid #000 !important; border-right: 0.2px solid #000 !important;">
+                        <abbr>Order Date:</abbr><b> </b></td>
+                    <td style="text-align: right; border-bottom:0.2px solid #adadad !important;border-top:0.2px solid #000 !important;">{{ $boat->ordered_by }}</td>
+                    {{--                <td>-</td>--}}
+                    {{--                <td>-</td>--}}
+                </tr>
+            @endif
+            @if($boat->planned_pre_prod != "")
+                <tr>
+                    <td style="border-bottom:0.2px solid #adadad !important;border-top:0.2px solid #000 !important; border-right: 0.2px solid #000 !important;">
+                        Planned PreProd Date:
+                    </td>
+                    <td style="text-align: right; border-bottom:0.2px solid #adadad !important;border-top:0.2px solid #000 !important;">{{ $boat->planned_pre_prod }}</td>
+                    {{--                <td>-</td>--}}
+                    {{--                <td>-</td>--}}
+                </tr>
+            @endif
+            @if($boat->planned_pre_prod != "")
+                <tr>
+                    <td style="border-bottom:0.2px solid #adadad !important;border-top:0.2px solid #000 !important; border-right: 0.2px solid #000 !important;">
+                        Est. Ship. Date:
+                    </td>
+                    <td style="text-align: right; border-bottom:0.2px solid #adadad !important;border-top:0.2px solid #000 !important;">{{ $boat->planned_pre_prod }}</td>
+                    {{--                <td>Total Retail Price:</td>--}}
+                    {{--                <td>${{ $boat->total_amount }}</b></td>--}}
+                </tr>
+            @endif
+                <?php
+            }
+            ?>
+            {{--            <tr>--}}
+            {{--                <td>Product Price: ${{ $model->retail_price }}</td>--}}
+            {{--                --}}{{--                <td>-</td>--}}
+            {{--                --}}{{--                <td>-</td>--}}
+            {{--                --}}{{--                <td>-</td>--}}
+            {{--            </tr>--}}
+            {{--            <tr>--}}
+            {{--                <td>Dealer Base Price: ${{ $model->dealer_price }}</td>--}}
+            {{--                --}}{{--                <td>-</td>--}}
+            {{--                --}}{{--                <td>-</td>--}}
+            {{--                --}}{{--                <td>-</td>--}}
+            {{--            </tr>--}}
+            {{--            <tr>--}}
+            {{--                <td>Total Retail Price: ${{ $boat->total_amount }}</td>--}}
+            {{--                --}}{{--                <td>-</td>--}}
+            {{--                --}}{{--                <td>-</td>--}}
+            {{--                --}}{{--                <td>-</td>--}}
+            {{--            </tr>--}}
+            {{-- <tr>
+                 <td>Price: </td>
+                 <td> ${{ $boat->total_amount }}</td>
+             </tr>--}}
+            <?php if (@$dealer_price != 2){ ?>
+            <tr>
+
+                <td style="border-bottom:0.2px solid #adadad !important;border-top:0.2px solid #000 !important; border-right: 0.2px solid #000 !important;">
+                    Retail Base Price MFG OPT :
+                </td>
+                <td class="text-right" id="upper_total_due"
+                    style="text-align: right; border-bottom:0.2px solid #adadad !important;border-top:0.2px solid #000 !important;">
+                    ${{number_format((float)$total_final_retail_price,2,'.',',')}}
+                </td>
+
+            </tr>
+            <?php } ?>
+
+            <?php if (@$dealer_price == 1 || @$dealer_price == 2){ ?>
+
+                <?php $c = @$invoice->exchange_rate > 0 ? "USD" : "" ?>
+
+            <tr>
+
+                <td style="border-bottom:0.2px solid #adadad !important;border-top:0.2px solid #000 !important; border-right: 0.2px solid #000 !important;">{{$c}}
+                    Dealer Base Price MFG OPT :
+                </td>
+                <td class="text-right" id="upper_total_due"
+                    style="text-align: right; border-bottom:0.2px solid #adadad !important;border-top:0.2px solid #000 !important;">
+                    ${{number_format((float)$total_amount,2,'.',',')}}
+
+                </td>
+
+            </tr>
+            <tr>
+
+                <td style="border-bottom:0.2px solid #adadad !important;border-top:0.2px solid #000 !important; border-right: 0.2px solid #000 !important;"> {{$c}}
+                    Sub Total :
+                </td>
+                <td id="upper_total_due" class="text-right"
+                    style="text-align: right; border-bottom:0.2px solid #adadad !important;border-top:0.2px solid #000 !important;">
+                    ${{number_format((float)$sum,2,'.',',')}}
+
+                </td>
+
+            </tr>
+            <tr>
+
+                <td style="border-bottom:0.2px solid #adadad !important;border-top:0.2px solid #000 !important; border-right: 0.2px solid #000 !important;">{{$c}}
+                    Total :
+                </td>
+                <td id="upper_total_due" class="text-right"
+                    style="text-align: right; border-bottom:0.2px solid #adadad !important;border-top:0.2px solid #000 !important;">
+                    ${{number_format((float)$total_due,2,'.',',')}}
+                </td>
+
+            </tr>
+                <?php if (@$invoice->exchange_rate == ""){ ?>
+            <tr>
+
+                <td style="border-bottom:0.2px solid #adadad !important;border-top:0.2px solid #000 !important; border-right: 0.2px solid #000 !important;">{{$c}}
+                    Deposit :
+                </td>
+                <td id="upper_total_due" class="text-right"
+                    style="text-align: right; border-bottom:0.2px solid #adadad !important;border-top:0.2px solid #000 !important;">
+                    ${{number_format((float)$usd_deposit,2,'.',',')}}
+                </td>
+
+            </tr>
+            <tr>
+
+                <td style="border-bottom:0.2px solid #adadad !important;border-top:0.2px solid #000 !important; border-right: 0.2px solid #000 !important;">{{$c}}
+                    Balance :
+                </td>
+                <td id="upper_total_due" class="text-right"
+                    style="text-align: right; border-bottom:0.2px solid #adadad !important;border-top:0.2px solid #000 !important;">
+                    ${{number_format((float)$balance_amount,2,'.',',')}}
+                </td>
+
+            </tr>
+
+            <?php } if (@$invoice->exchange_rate > 0){ ?>
+            <tr>
+                <td style="border-bottom:0.2px solid #adadad !important;border-top:0.2px solid #000 !important; border-right: 0.2px solid #000 !important;">
+                    Exchange Rate :
+                </td>
+                <td style="text-align: right; border-bottom:0.2px solid #adadad !important;border-top:0.2px solid #000 !important;">{{number_format((float)$invoice->exchange_rate,2,'.',',')}}</td>
+            </tr>
+
+
+            <tr>
+
+                <td style="border-bottom:0.2px solid #adadad !important;border-top:0.2px solid #000 !important; border-right: 0.2px solid #000 !important;">
+                    AUD Conversion :
+                </td>
+                <td style="text-align: right; border-bottom:0.2px solid #adadad !important;border-top:0.2px solid #000 !important;">
+                <span id="aud_conversion">
+                                                                <?php $aud_con = ($total_due / $invoice->exchange_rate); ?>
+                                                                ${{number_format((float)$aud_con,2,'.',',')}}
+
+                                                            </span>
+                </td>
+
+            </tr>
+            <tr>
+                <td>AUD Sub Total :</td>
+                <td>${{number_format((float)$audinvoiceitems,2,'.',',')}}</td>
+            </tr>
+            <tr>
+
+                <td>AUD GST :</td>
+                <td>
+                                                            <span id="aud_gst">
+                                                                <?php $aud_gst = ($aud_con + $audinvoiceitems) * 0.1; ?>
+                                                                ${{number_format((float)$aud_gst,2,'.',',')}}
+
+                                                            </span>
+                </td>
+
+            </tr>
+            <tr>
+
+                <td>AUD Total :</td>
+                <td>
+                                                            <span id="aud_total">
+                                                                <?php
+                                                                    $aud_f = $aud_con + $aud_gst + $audinvoiceitems;
+                                                                    ?>
+                                                                ${{number_format((float)$aud_f,2,'.',',')}}
+
+                                                            </span>
+                </td>
+
+            </tr>
+
+            <tr>
+
+                <td>AUD Deposit :</td>
+                <td>
+                                                            <span id="aud_deposit">
+                                                                ${{number_format((float)$aud_diposit,2,'.',',')}}
+
+                                                            </span>
+                </td>
+
+            </tr>
+            <tr>
+
+                <td>AUD Balance :</td>
+                <td>
+                                                            <span id="aud_total">
+                                                                <?php //$aud_con = ($total_due/$invoice->exchange_rate + $audinvoiceitems);
+                                                                    // $aud_gst = ($total_due/$invoice->exchange_rate +$audinvoiceitems) * 0.1;
+                                                                    $aud_total = $aud_con + $aud_gst + $audinvoiceitems - $aud_diposit;
+                                                                    ?>
+                                                                ${{number_format((float)$aud_total,2,'.',',')}}
+
+                                                            </span>
+                </td>
+
+            </tr>
+
+            <?php }
+            } ?>
+
+            </tbody>
+        </table>
+    </div>
+</div>
+<?php
+
+//dd();
+?>
+
+
+<p style="font-size: 20px; margin-bottom: 20px"><u>Manufacturer Options</u></p>
+
+<div class="main-top">
+    <table style="width: 100%" width="100%">
+        <thead>
+        @if(@$dealer_price == 1)
+            <tr class="dealer-price">
+                <th width="50%">Description</th>
+                <th width="20%" style="">Part Number</th>
+                <th width="15%%" style="">Dealer Price</th>
+                <th width="15%" style="">Retail Price</th>
+
+            </tr>
+        @elseif(@$dealer_price == 2)
+            <tr class="dealer-price">
+                <th width="50%">Description</th>
+                <th width="25%" style="">Part Number</th>
+                <th width="25%%" style="">Dealer Price</th>
+
+            </tr>
+
+        @else
+            <tr>
+                <th width="50%">Description</th>
+                <th width="25%" style="">Part Number</th>
+                <th width="25%" style="">Retail Price</th>
+
+            </tr>
+        @endif
+        </thead>
+        <tbody>
+        <tr>
+            @if(@$dealer_price == 1)
+                <th style="background: #d8d8d8; color: #000;"
+                    colspan="4">Base Price
+                </th>
+            @else
+                <th style="background: #d8d8d8; color: #000;"
+                    colspan=3>Base Price
+                </th>
+            @endif
+        </tr>
+
+        @if(@$dealer_price == 1)
+            <tr class="dealer-price">
+                <td width="50%"
+                    style="border: 1px solid #2d2e33">{{ $boat->mfg . ' ' . $boat->year.' '. $boat->model }}</td>
+                <td width="20%" style="border: 1px solid #2d2e33"></td>
+                <td width="15%" style="border: 1px solid #2d2e33">${{ number_format((float)$price,2,'.',',') }}</td>
+                <td width="15%" style="border: 1px solid #2d2e33">
+                    ${{ number_format((float)$Finalretailprice,2,'.',',') }}</td>
+
+            </tr>
+        @elseif(@$dealer_price == 2)
+            <tr class="dealer-price">
+                <td width="50%"
+                    style="border: 1px solid #2d2e33">{{ $boat->mfg . ' ' . $boat->year.' '. $boat->model }}</td>
+                <td width="20%" style="border: 1px solid #2d2e33"></td>
+                <td width="25%" style="border: 1px solid #2d2e33">${{ number_format((float)$price,2,'.',',') }}</td>
+
+            </tr>
+        @else
+            <tr>
+                <td width="50%"
+                    style="border: 1px solid #2d2e33">{{ $boat->mfg . ' ' . $boat->year.' '. $boat->model }}</td>
+                <td width="25%" style="border: 1px solid #2d2e33"></td>
+                <td width="25%" style="border: 1px solid #2d2e33">
+                    ${{ number_format((float)$Finalretailprice,2,'.',',') }}</td>
+
+            </tr>
+        @endif
+
+        </tbody>
+    </table>
+    <br>
+    <table style="width: 100%" width="100%" id="main-table1">
+        <thead>
+
+        <?php if (@$dealer_price == 1){ ?>
+        <tr class="dealer-price">
+            <th width="50%">Description</th>
+            <th width="20%" style="text-align:left;">Part Number</th>
+            <th width="15%" class="text-right" id="dealer_column">Dealer Price</th>
+            <th width="15%" class="text-right">Retail Price</th>
+
+        </tr>
+        <?php } elseif(@$dealer_price == 2){ ?>
+        <tr class="dealer-price">
+            <th width="50%">Description</th>
+            <th width="25%" style="text-align:left;">Part Number</th>
+            <th width="25%" class="text-right" id="dealer_column">Dealer Price</th>
+
+        </tr>
+
+        <?php } else { ?>
+        <tr>
+            <th width="50%">Description</th>
+            <th width="25%" style="text-align:left;">Part Number</th>
+            <th width="25%" class="text-right">Retail Price</th>
+
+        </tr>
+        {{--            <th></th>--}}
+        <?php } ?>
+        </thead>
+        <tbody>
+
+        @foreach($bottom as $top)
+            @foreach($top as $key => $bottom1)
+                    <?php
+                    $key1 = str_replace('Manufacturer Options for', '', $key);
+                    $key1 = str_replace('(Must Select 1)', '', $key1);
+                    $key1 = str_replace('(Select 0 or more)', '', $key1);
+                    $key1 = str_replace('(Select 0 or 1)', '', $key1);
+                    $key1 = str_replace('(Must Select at least 1)', '', $key1);
+                    $key1 = str_replace('(Must Select All)', '', $key1);
+                    ?>
+                <tr class="manuf-1" style="">
+                    <th style=" background: #d8d8d8; color: #000;"
+                        colspan="10">{{ $key1 }}</th>
+                </tr>
+
+                @foreach($bottom1 as $bottom2)
+                        <?php if (@$dealer_price == 1){ ?>
+                    <tr class="dealer-price">
+                        <td width="51%" style="border: 1px solid #2d2e33"
+                            content="{{ $bottom2['id'] }}">{{ $bottom2['description'] }}</td>
+                        <td width="20%"
+                            style="border: 1px solid #2d2e33; text-align: left;">{{ $bottom2['part_number'] }}</td>
+                        <td width="15%" style="border: 1px solid #2d2e33;" class="text-right" id="dealer_column">
+                            ${{ number_format((float)$bottom2['oldprice'],2,'.',',') }}</td>
+                        <td width="15%" style="border: 1px solid #2d2e33;" class="text-right">
+                            ${{ number_format((float)$bottom2['oldretail_price'],2,'.',',') }}</td>
+
+                    </tr>
+                    <?php }elseif (@$dealer_price == 2) { ?>
+                    <tr class="dealer-price">
+                        <td width="51%" style="border: 1px solid #2d2e33"
+                            content="{{ $bottom2['id'] }}">{{ $bottom2['description'] }}</td>
+                        <td width="25%"
+                            style="border: 1px solid #2d2e33; text-align: left;">{{ $bottom2['part_number'] }}</td>
+                        <td width="25%" style="border: 1px solid #2d2e33;" class="text-right" id="dealer_column">
+                            ${{ number_format((float)$bottom2['oldprice'],2,'.',',') }}</td>
+
+                    </tr>
+
+                    <?php } else { ?>
+                    <tr>
+                        <td width="51%" style="border: 1px solid #2d2e33"
+                            content="{{ $bottom2['id'] }}">{{ $bottom2['description'] }}</td>
+                        <td width="25%"
+                            style="border: 1px solid #2d2e33; text-align: left;">{{ $bottom2['part_number'] }}</td>
+                        <td width="25%" style="border: 1px solid #2d2e33;" class="text-right">
+                            ${{ number_format((float)$bottom2['oldretail_price'],2,'.',',') }}</td>
+                        {{--                        <td></td>--}}
+
+                    </tr>
+                    <?php } ?>
+
+
+                        <?php if ($boattrailerid == $bottom2[ 'id' ]) { ?>
+
+                    @foreach($boatarts as $top)
+                        @foreach($top as $key => $bottom1)
+                                <?php
+                                $key1 = str_replace('Manufacturer Options for', '', $key);
+                                $key1 = str_replace('(Must Select 1)', '', $key1);
+                                $key1 = str_replace('(Select 0 or more)', '', $key1);
+                                $key1 = str_replace('(Select 0 or 1)', '', $key1);
+                                $key1 = str_replace('(Must Select at least 1)', '', $key1);
+                                $key1 = str_replace('(Must Select All)', '', $key1);
+                                ?>
+                            <tr>
+                                <td>
+                                    <table
+                                        style="width: 100%; min-width:700px;padding-left:5px; border-right: 0px solid #fff !important;border-left:0px solid #fff !important; position:relative; right:0px; top:0; bottom:0; ">
+
+
+                                        <tr class="thead-dark" id="tb-main">
+                                            <th style=" background: #d8d8d8; color: #000; width:90%; border-right: 1px solid #ccc !important;"
+                                                colspan="10">{{ $key1 }}</th>
+                                        </tr>
+
+                                        @foreach($bottom1 as $bottom2)
+                                                <?php if (@$dealer_price == 1){ ?>
+                                            <tr class="dealer-price table1">
+                                                <td width="50%" style="border: 1px solid #2d2e33;"
+                                                    content="{{ $bottom2['id'] }}">{{ $bottom2['description'] }}</td>
+                                                <td width="20%"
+                                                    style="border: 1px solid #2d2e33; text-align: left;">{{ $bottom2['part_number'] }}</td>
+                                                <td width="15%" style="border: 1px solid #2d2e33;" class="text-right"
+                                                    id="dealer_column">
+                                                    ${{ number_format((float)$bottom2['oldprice'],2,'.',',') }}</td>
+                                                <td width="15%" style="border: 1px solid #2d2e33;" class="text-right">
+                                                    ${{ number_format((float)$bottom2['oldretail_price'],2,'.',',') }}</td>
+
+                                            </tr>
+                                            <?php }elseif ($dealer_price == 2) { ?>
+
+                                            <tr class="dealer-price">
+                                                <td width="50%" style="border: 1px solid #2d2e33"
+                                                    content="{{ $bottom2['id'] }}">{{ $bottom2['description'] }}</td>
+                                                <td width="25%"
+                                                    style="border: 1px solid #2d2e33; text-align: left;">{{ $bottom2['part_number'] }}</td>
+                                                <td width="25%" style="border: 1px solid #2d2e33;" class="text-right"
+                                                    id="dealer_column">
+                                                    ${{ number_format((float)$bottom2['oldprice'],2,'.',',') }}</td>
+                                            </tr>
+                                            <?php } else { ?>
+                                            <tr>
+                                                <td width="50%" style="border: 1px solid #2d2e33"
+                                                    content="{{ $bottom2['id'] }}">{{ $bottom2['description'] }}</td>
+                                                <td width="25%"
+                                                    style="border: 1px solid #2d2e33; text-align: left;">{{ $bottom2['part_number'] }}</td>
+                                                <td width="25%" style="border: 1px solid #2d2e33;" class="text-right">
+                                                    ${{ number_format((float)$bottom2['oldretail_price'],2,'.',',') }}</td>
+
+                                            </tr>
+                                            <?php } ?>
+                                                <?php if ($boattrailerid == $bottom2[ 'id' ]) { ?>
+
+
+                                            <?php } ?>
+                                            {{--                                        <tr>--}}
+                                            {{--                                            <td content="{{ $bottom2['id'] }}">{{ $bottom2['description'] }}</td>--}}
+                                            {{--                                            <td>${{ $bottom2['dealer_cost'] }}</td>--}}
+                                            {{--                                            <td>${{ $bottom2['retail_price'] }}</td>--}}
+                                            {{--                                            <td>{{ $bottom2['part_number'] }}</td>--}}
+                                            {{--                                        </tr>--}}
+                                        @endforeach
+                                        @endforeach
+                                    </table>
+                                </td>
+                            </tr>
+                        @endforeach
+
+
+                        <?php } ?>
+                    @endforeach
+                @endforeach
+
+            @endforeach
+
+            @if(@$dealer_price !== 2)
+                @if ($customboatitems)
+                    <tr class="manuf-1" style="">
+                        <th style=" background: #d8d8d8; color: #000;"
+                            colspan="4">Miscellaneous Items
+                        </th>
+                    </tr>
+                    @foreach($customboatitems as $customboatitem)
+
+                        @if(@$dealer_price == 1)
+                            <tr class="dealer-price">
+                                <td width="50%" style="border: 1px solid #2d2e33"
+                                    content="{{$customboatitem->id}}">{{$customboatitem->description}}</td>
+                                <td width="20%"
+                                    style="border: 1px solid #2d2e33; text-align: left;">{{$customboatitem->part_number}}</td>
+                                <td width="15%" style="border: 1px solid #2d2e33;" class="text-right"
+                                    id="dealer_column"></td>
+                                <td width="15%" style="border: 1px solid #2d2e33;" class="text-right">
+                                    ${{number_format((float)$customboatitem->price,2,'.',',')}}</td>
+
+                            </tr>
+                        @elseif(@$dealer_price == 2)
+                            <td width="50%" style="border: 1px solid #2d2e33"
+                                content="{{$customboatitem->id}}">{{$customboatitem->description}}</td>
+                            <td width="25%"
+                                style="border: 1px solid #2d2e33; text-align: left;">{{$customboatitem->part_number}}</td>
+                            <td width="25%" style="border: 1px solid #2d2e33;" class="text-right"
+                                id="dealer_column"></td>
+                        @else
+                            <tr>
+                                <td width="50%" style="border: 1px solid #2d2e33"
+                                    content="{{$customboatitem->id}}">{{$customboatitem->description}}</td>
+                                <td width="25%"
+                                    style="border: 1px solid #2d2e33; text-align: left;">{{$customboatitem->part_number}}</td>
+                                <td width="25%" style="border: 1px solid #2d2e33;" class="text-right">
+                                    ${{number_format((float)$customboatitem->price,2,'.',',')}}</td>
+
+                            </tr>
+                        @endif
+                    @endforeach
+                @endif
+            @endif
+
+        </tbody>
+    </table>
+    <?php
+    //dd();
+    ?>
+
+</div>
+
+<!-- <script type="text/php">
+    if ( isset($pdf) ) {
+        // OLD
+        // $font = Font_Metrics::get_font("helvetica", "bold");
+        // $pdf->page_text(72, 18, "{PAGE_NUM} of {PAGE_COUNT}", $font, 6, array(255,0,0));
+        // v.0.7.0 and greater
+        $x = 430;
+        $y = 820;
+        $text = date('l, F j, Y h:i:s A');
+        $font = $fontMetrics->get_font("helvetica", "normal");
+        $size = 8;
+        $color = array('black',0,0);
+        $word_space = 0.0;  //  default
+        $char_space = 0.0;  //  default
+        $angle = 0.0;   //  default
+        $pdf->page_text($x, $y, $text, $font, $size, $color, $word_space, $char_space, $angle);
+    }
+</script> -->
+
+</body>
+
+</html>

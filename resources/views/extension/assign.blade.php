@@ -1,0 +1,506 @@
+@extends('layouts.app')
+@section('title', 'Admin Assign Extension')
+@section('content')
+    <style type="text/css">
+
+        .tagline {
+            font-size: 25px;
+            color: #1a4d80;
+            font-weight: bold;
+        }
+    </style>
+    <div class="container inner-main">
+        <div class="justify-content-center">
+            @if (count($errors) > 0)
+                <div class="alert alert-danger">
+                    <strong>Opps!</strong> Something went wrong, please check below errors.<br><br>
+                    <ul>
+                        @foreach ($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
+            @if (\Session::has('success'))
+                <div class="alert alert-success">
+                    <p>{{ \Session::get('success') }}</p>
+                </div>
+            @endif
+            <div class="card">
+                <div class="card-header" style="background: #232f3e !important;">Admin Assign Extension
+                    <span class="float-right">
+                    <a class="btn btn-primary green-btn" href="{{ route('extension.index') }}">Extensions</a>
+                </span>
+                </div>
+
+                <div class="card-body">
+
+                    <form method="POST" action="{{ route('extension.storeassigned') }}"
+                          enctype="multipart/form-data" id="assign_module">
+
+                        @csrf
+                        @method('POST')
+
+                        <div class="row mb-4">
+                            <div class="col-sm-4"></div>
+
+                            <div class="col-sm-3">
+                                <div class="form-group">
+                                    <label for="filter_assigned"><strong>Select</strong></label>
+                                    <select name="filter_assigned" id="filter_assigned" class="form-control" required>
+                                        <option value="">-- Select --</option>
+                                        @foreach($allarrays as $allarray)
+                                            <option value="{{ $allarray }}">
+                                                {{ $allarray == 'boat' ? 'Product' : ucfirst($allarray) }}
+                                            </option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="col-md-1 d-flex align-items-center justify-content-center">
+                                <button type="button" name="reset" id="reset" class="btn btn-danger">
+                                    Reset
+                                </button>
+                            </div>
+
+                            <div class="col-sm-4"></div>
+                        </div>
+
+                        <div class="col-sm-12">
+                            <div class="form-group">
+                                <label for="file_no"><strong>Number of Files:</strong></label>
+                                <input name="file_no" id="file_no" type="number" class="form-control" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="file_limit"><strong>File Limit:</strong></label>
+                                <input name="file_limit" id="file_limit" type="number" class="form-control" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label><strong>Brand</strong></label><br>
+
+                                {{-- Select All Checkbox --}}
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="checkbox" id="select_all_extensions">
+                                    <label class="form-check-label" for="select_all_extensions">
+                                        <strong>Select All</strong>
+                                    </label>
+                                </div>
+                                <br>
+
+                                {{-- Dynamic Checkboxes --}}
+                                @foreach ($extensions as $btype)
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input extension-checkbox" type="checkbox"
+                                               name="extensionsname[]" value="{{ $btype['id'] }}"
+                                               id="check_{{ $btype['id'] }}">
+                                        <label class="form-check-label" for="check_{{ $btype['id'] }}">
+                                            {{ $btype['extension'] }}
+                                        </label>
+                                    </div>
+                                @endforeach
+                            </div>
+
+                        </div>
+
+                        <div class="form-group mt-4">
+                            <button name="redirect" type="submit" class="btn btn-success" value="off">Submit</button>
+                            <button name="redirect" type="submit" class="btn btn-success" value="on">Submit and Close</button>
+                            <a class="btn btn-danger" href="{{ route('extension.index') }}">Cancel</a>
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    @push('style')
+        <link rel="stylesheet" href="//cdn.datatables.net/1.10.18/css/jquery.dataTables.min.css" defer>
+        <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+        <style type="text/css">
+            .container.inner-main.main-admindash table.dataTable thead th, table.dataTable thead td {
+                background: #232f3e !important;
+                border-right: 1.5px solid #fff;
+                color: #fff;
+                border-radius: 0px;
+                border-left: none;
+                border-top: none;
+                border-bottom: none;
+
+            }
+
+            .dataTables_scrollHeadInner .bordered.dataTable.no-footer {
+                border: 1px solid #000;
+                border-radius: 8px 8px 0 0;
+                border-top: none;
+            }
+
+            table tr:first-child th:last-child {
+                border-right: 1px solid #000 !important;
+            }
+
+            .dataTables_scroll th:first-child {
+                border-radius: 6px 0 0 0 !important;
+            }
+
+            .dataTables_scroll th:last-child {
+                border-radius: 0px 6px 0 0 !important;
+            }
+
+            .table .thead-dark th {
+                color: #fff;
+                background-color: #2162a3;
+                border-right: 1px solid #fff;
+                border-radius: 0px;
+                border-bottom: none;
+                border-top: none;
+                border-left: none;
+                padding: 10px 18px;
+            }
+
+            table.dataTable thead th, table.dataTable thead td {
+                /* background: #1a4d80 !important; */
+                /* background: linear-gradient(0deg, rgb(10, 50, 99) 0%, rgb(24, 101, 163) 50%, rgb(12, 49, 92) 100%) !important; */
+                border-right: 1.5px solid #fff;
+                color: #fff;
+                border-radius: 0px;
+                border-left: none;
+                border-top: none;
+                border-bottom: none;
+            }
+
+            .dataTables_wrapper.no-footer .dataTables_scrollBody {
+                border-bottom: 1px solid #676a6c;
+                border-radius: 0 0 8px 8px;
+            }
+
+            /* This is the important CSS */
+            table.dataTable {
+                table-layout: fixed;
+                width: 100%;
+                white-space: nowrap;
+                overflow: hidden;
+                font-size: 13px;
+
+            }
+
+            table.dataTable th {
+                white-space: nowrap;
+                overflow: hidden;
+            }
+
+            table.dataTable td {
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            /* CSS below is for appearance only */
+
+            table.dataTable thead th {
+                text-align: left;
+
+                padding-top: 0.85rem; /* Centering the text */
+                padding-bottom: 0.5rem; /* Centering the text */
+                white-space: nowrap !important;
+            }
+
+            /*For color change*/
+            table.dataTable thead th, table.dataTable thead td {
+                background: #232f3e !important;
+            }
+
+            table.bordered th {
+                border-right: 1px solid whitesmoke;
+            }
+
+
+            table.bordered th:last-child {
+                border-right-width: 0;
+            }
+
+            table.bordered td {
+                border-top-width: 0;
+                border-left-width: 0;
+                border-right: 1.5px solid #dee2e6;
+                border-bottom: 1px solid #dee2e6;
+            }
+
+            table.bordered td:last-child {
+                border-right-width: 0;
+            }
+
+            .dataTables_scrollHead {
+
+                /*background: steelblue;*/
+                /*border-left: solid 1px steelblue !important;*/
+                /*border-right: solid 1px steelblue !important;*/
+                /*border-top-left-radius: 5px;*/
+                /*border-top-right-radius: 5px;*/
+
+                background: transparent !important;
+                border-left: none !important;
+                border-right: none !important;
+                border-top-left-radius: 5px;
+                border-top-right-radius: 5px;
+            }
+
+            table.dataTable thead th, table.dataTable thead td {
+                border-bottom: none !important;
+            }
+
+            #delete_status {
+                margin-top: 9px !important;
+            }
+
+            .toolbar span {
+                color: #1a4d80;
+            }
+
+            .container.inner-main th {
+                /*border-radius: 6px !important;*/
+            }
+
+            .container th {
+                /*border-radius: 6px !important;*/
+            }
+
+            .dataTables_wrapper .dataTables_filter {
+                float: right;
+                text-align: right;
+                color: #1a4d80 !important;
+            }
+
+            #editable_filter [type="search"] {
+                outline-offset: -2px;
+                -webkit-appearance: none;
+                border: 2px solid #232f3e !important;
+                box-shadow: 3px 3px 5px #ccc;
+                border-radius: 5px;
+            }
+
+            #editable_filter label {
+                color: #1a4d80;
+            }
+
+            #editable_filter:focus-visible {
+                outline: none !important;
+            }
+
+            #editable_filter input:focus-visible {
+                outline: none !important;
+            }
+
+            .dataTables_scrollHead table {
+                border: none;
+                margin-top: 0px !important;
+            }
+
+            .dataTables_scrollHead thead th {
+                border-top: none;
+                border-bottom: none;
+            }
+
+            .dataTables_scrollHeadInner, .table {
+                width: 100% !important
+            }
+
+
+            .dataTables_scrollBody {
+
+                border-left: solid 1px #676a6c;
+                border-right: solid 1px #676a6c;
+                border-bottom: solid 1px #676a6c;
+
+            }
+
+            th, td {
+                white-space: nowrap;
+            }
+
+            .container.boat-orders-new table.dataTable tbody td a {
+
+                text-align: center !important;
+                float: none !important;
+            }
+
+            .ui-widget-header {
+                border: none;
+                background: transparent;
+                color: #333333;
+                font-weight: bold;
+            }
+
+            #editable_next {
+                color: #fff !important;
+            }
+
+            .ui-state-disabled, .ui-widget-content .ui-state-disabled, .ui-widget-header .ui-state-disabled {
+                opacity: 100% !important;
+                filter: Alpha(Opacity=35);
+                background-image: none;
+            }
+
+            #editable_previous {
+                color: #fff !important;
+                background: #000;
+            }
+
+            .dataTables_wrapper .dataTables_paginate .fg-button {
+                box-sizing: border-box;
+                display: inline-block;
+                min-width: 1.5em;
+                padding: .5em;
+                margin-left: 2px;
+                text-align: center;
+                text-decoration: none !important;
+                cursor: pointer;
+                *cursor: hand;
+                border: 1px solid transparent;
+                background: #000 !important;
+                color: #fff !important;
+            }
+
+            @media all and (max-width: 450px) {
+                #advance_filter .col-sm-12.row {
+                    padding-right: 0;
+                }
+
+                .dropdown-menu li {
+                    margin: 5px 10px;
+                }
+
+                .dropdown-menu[x-placement^="bottom"], .dropdown-menu[x-placement^="left"], .dropdown-menu[x-placement^="right"], .dropdown-menu[x-placement^="top"] {
+                    right: auto;
+                    bottom: auto;
+                    columns: auto 1 !important;
+                    width: 90% !important;
+                }
+
+                .dropdown-menu.show li {
+                    display: block;
+                    margin: 5px 10px;
+                }
+
+                .container.boat-orders-new .btn.btn-default.btn-sm.dropdown-toggle {
+                    width: 100%;
+                    left: -21px !important;
+                    position: relative;
+                    padding: 10px;
+                }
+            }
+
+            @media screen and (max-width: 410px) {
+                table.dataTable thead th {
+                    text-align: left;
+                    padding-top: 0.85rem;
+                    padding-bottom: 0.5rem;
+                    white-space: nowrap !important;
+                    width: 200px !important;
+                }
+            }
+
+            @media all and (max-width: 450px) {
+                table.dataTable thead th {
+                    width: 200px !important;
+                }
+            }
+
+        </style>
+    @endpush
+    @push('scripts')
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+        <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js" defer></script>
+
+        <script type="text/javascript"
+                src="https://cdn.datatables.net/v/ju/dt-1.11.3/b-2.2.1/b-colvis-2.2.1/cr-1.5.5/datatables.min.js"
+                defer></script>
+        <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+        <script>
+
+            // Select All logic
+            $('#select_all_extensions').on('change', function () {
+                $('.extension-checkbox').prop('checked', $(this).is(':checked'));
+            });
+
+            // If any individual checkbox is unchecked, uncheck the "Select All" box
+            $(document).on('change', '.extension-checkbox', function () {
+                if (!$(this).is(':checked')) {
+                    $('#select_all_extensions').prop('checked', false);
+                } else {
+                    // Check if all are checked, then mark select all as checked
+                    const total = $('.extension-checkbox').length;
+                    const checked = $('.extension-checkbox:checked').length;
+                    $('#select_all_extensions').prop('checked', total === checked);
+                }
+            });
+
+            $(document).ready(function () {
+
+
+                $('#filter_assigned').select2({
+                    //multiple: true,
+                    //closeOnSelect: false,
+                    placeholder: "Select",
+                    width: "resolve",
+                }).on('change', function (e) {
+
+
+                    $('#file_limit').val('');
+                    $('#file_no').val('');
+
+                    $('input[type=checkbox]').prop('checked',false);
+                    var data = $.map( $(this).select2('data'), function( value ) {
+                        return value.id.replace('(', '\\(').replace(')', '\\)').trim();
+                    });
+
+                    $.ajax({
+                        type: "POST",
+                        url: "{{ route('GetExtensionsToAssign') }}",
+                        dataType: 'json',
+                        headers: {
+                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                        },
+                        data: {
+                            'data': data,
+                        },
+                        async: false,
+                        success: function (text) {
+                           if(text.file_limit)
+                           {
+                               $('#file_limit').val(text.file_limit);
+
+
+                           }
+                           if(text.file_no)
+                           {
+                               $('#file_no').val(text.file_no);
+                           }
+                            if(text.extensions)
+                            {
+
+                                $.each(text.extensions, function (key,val) {
+
+                                  $('#check_'+val).prop('checked', true);
+
+                                });
+
+                            }
+
+
+
+                        }
+                    });
+                });
+
+                $('#reset').click(function () {
+                    location.reload(true);
+                });
+            });
+        </script>
+    @endpush
+
+@endsection

@@ -1,0 +1,1229 @@
+{
+  "D:\\Daily Work\\2026\\May2026\\07052026\\serverless\\serverless.yml": {
+    "versionFramework": "4.35.1",
+    "servicePath": "D:\\Daily Work\\2026\\May2026\\07052026\\serverless\\serverless.yml",
+    "serviceConfigFileName": "serverless.yml",
+    "service": {
+      "service": "tojero-app",
+      "provider": {
+        "name": "aws",
+        "region": "ap-southeast-2",
+        "runtime": "provided.al2023",
+        "stage": "dev",
+        "vpc": {
+          "securityGroupIds": [
+            "sg-0eb654f1ac2839630"
+          ],
+          "subnetIds": [
+            "subnet-0b5ccedf099dce5f4",
+            "subnet-0ef26de04e98ed43b",
+            "subnet-09f7ba5988792695c"
+          ]
+        },
+        "environment": {
+          "APP_ENV": "production",
+          "APP_KEY": "base64:vTNQtxZFk3AFp64L2o/voYiH8H6vlPLf216Rxa1LvQ4=",
+          "APP_DEBUG": "false",
+          "APP_URL": "https://p7o3pnp3c7.execute-api.ap-southeast-2.amazonaws.com",
+          "DB_CONNECTION": "mysql",
+          "DB_HOST": "tojerodb.c1ucks2owrt4.ap-southeast-2.rds.amazonaws.com",
+          "DB_PORT": "3306",
+          "DB_DATABASE": "serverless_tojero",
+          "DB_USERNAME": "root",
+          "DB_PASSWORD": "<REDACTED>",
+          "CACHE_DRIVER": "array",
+          "SESSION_DRIVER": "cookie",
+          "QUEUE_CONNECTION": "sync",
+          "FILESYSTEM_DRIVER": "s3",
+          "LOG_CHANNEL": "stderr"
+        },
+        "versionFunctions": true,
+        "compiledCloudFormationTemplate": {
+          "AWSTemplateFormatVersion": "2010-09-09",
+          "Description": "The AWS CloudFormation template for this Serverless application",
+          "Resources": {
+            "WebLogGroup": {
+              "Type": "AWS::Logs::LogGroup",
+              "Properties": {
+                "LogGroupName": "/aws/lambda/tojero-app-dev-web"
+              }
+            },
+            "IamRoleLambdaExecution": {
+              "Type": "AWS::IAM::Role",
+              "Properties": {
+                "AssumeRolePolicyDocument": {
+                  "Version": "2012-10-17",
+                  "Statement": [
+                    {
+                      "Effect": "Allow",
+                      "Principal": {
+                        "Service": [
+                          "lambda.amazonaws.com"
+                        ]
+                      },
+                      "Action": [
+                        "sts:AssumeRole"
+                      ]
+                    }
+                  ]
+                },
+                "Policies": [
+                  {
+                    "PolicyName": {
+                      "Fn::Join": [
+                        "-",
+                        [
+                          "tojero-app",
+                          "dev",
+                          "lambda"
+                        ]
+                      ]
+                    },
+                    "PolicyDocument": {
+                      "Version": "2012-10-17",
+                      "Statement": [
+                        {
+                          "Effect": "Allow",
+                          "Action": [
+                            "logs:CreateLogStream",
+                            "logs:CreateLogGroup",
+                            "logs:TagResource"
+                          ],
+                          "Resource": [
+                            {
+                              "Fn::Sub": "arn:${AWS::Partition}:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/lambda/tojero-app-dev*:*"
+                            }
+                          ]
+                        },
+                        {
+                          "Effect": "Allow",
+                          "Action": [
+                            "logs:PutLogEvents"
+                          ],
+                          "Resource": [
+                            {
+                              "Fn::Sub": "arn:${AWS::Partition}:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/lambda/tojero-app-dev*:*:*"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "Path": "/",
+                "RoleName": {
+                  "Fn::Join": [
+                    "-",
+                    [
+                      "tojero-app",
+                      "dev",
+                      {
+                        "Ref": "AWS::Region"
+                      },
+                      "lambdaRole"
+                    ]
+                  ]
+                },
+                "ManagedPolicyArns": [
+                  {
+                    "Fn::Join": [
+                      "",
+                      [
+                        "arn:",
+                        {
+                          "Ref": "AWS::Partition"
+                        },
+                        ":iam::aws:policy/service-role/AWSLambdaVPCAccessExecutionRole"
+                      ]
+                    ]
+                  }
+                ]
+              }
+            },
+            "WebLambdaFunction": {
+              "Type": "AWS::Lambda::Function",
+              "Properties": {
+                "Code": {
+                  "S3Bucket": "serverless-framework-deployments-ap-southeast-2-a8e8157b-b672",
+                  "S3Key": "serverless/tojero-app/dev/1778557541791-2026-05-12T03:45:41.791Z/tojero-app.zip"
+                },
+                "Handler": "public/index.php",
+                "Runtime": "provided.al2023",
+                "FunctionName": "tojero-app-dev-web",
+                "MemorySize": 1024,
+                "Timeout": 28,
+                "Environment": {
+                  "Variables": {
+                    "APP_ENV": "production",
+                    "APP_KEY": "base64:vTNQtxZFk3AFp64L2o/voYiH8H6vlPLf216Rxa1LvQ4=",
+                    "APP_DEBUG": "false",
+                    "APP_URL": "https://p7o3pnp3c7.execute-api.ap-southeast-2.amazonaws.com",
+                    "DB_CONNECTION": "mysql",
+                    "DB_HOST": "tojerodb.c1ucks2owrt4.ap-southeast-2.rds.amazonaws.com",
+                    "DB_PORT": "3306",
+                    "DB_DATABASE": "serverless_tojero",
+                    "DB_USERNAME": "root",
+                    "DB_PASSWORD": "<REDACTED>",
+                    "CACHE_DRIVER": "array",
+                    "SESSION_DRIVER": "cookie",
+                    "QUEUE_CONNECTION": "sync",
+                    "FILESYSTEM_DRIVER": "s3",
+                    "LOG_CHANNEL": "stderr"
+                  }
+                },
+                "Role": {
+                  "Fn::GetAtt": [
+                    "IamRoleLambdaExecution",
+                    "Arn"
+                  ]
+                },
+                "VpcConfig": {
+                  "SecurityGroupIds": [
+                    "sg-0eb654f1ac2839630"
+                  ],
+                  "SubnetIds": [
+                    "subnet-0b5ccedf099dce5f4",
+                    "subnet-0ef26de04e98ed43b",
+                    "subnet-09f7ba5988792695c"
+                  ]
+                },
+                "Layers": [
+                  "arn:aws:lambda:ap-southeast-2:209497400698:layer:php-82-fpm:39"
+                ]
+              },
+              "DependsOn": [
+                "WebLogGroup"
+              ]
+            },
+            "WebLambdaVersion60afgB2kN9zekRur9PlMf8TpMlcsIJ899o3ZG3gbU": {
+              "Type": "AWS::Lambda::Version",
+              "DeletionPolicy": "Retain",
+              "Properties": {
+                "FunctionName": {
+                  "Ref": "WebLambdaFunction"
+                },
+                "CodeSha256": "yhcU97Th6vQ/lkcALSfxeig+bCyQREAeX1C+1RN7c1k="
+              }
+            },
+            "HttpApi": {
+              "Type": "AWS::ApiGatewayV2::Api",
+              "Properties": {
+                "Name": "dev-tojero-app",
+                "ProtocolType": "HTTP"
+              }
+            },
+            "HttpApiStage": {
+              "Type": "AWS::ApiGatewayV2::Stage",
+              "Properties": {
+                "ApiId": {
+                  "Ref": "HttpApi"
+                },
+                "StageName": "$default",
+                "AutoDeploy": true,
+                "DefaultRouteSettings": {
+                  "DetailedMetricsEnabled": false
+                }
+              }
+            },
+            "WebLambdaPermissionHttpApi": {
+              "Type": "AWS::Lambda::Permission",
+              "Properties": {
+                "FunctionName": {
+                  "Fn::GetAtt": [
+                    "WebLambdaFunction",
+                    "Arn"
+                  ]
+                },
+                "Action": "lambda:InvokeFunction",
+                "Principal": "apigateway.amazonaws.com",
+                "SourceArn": {
+                  "Fn::Join": [
+                    "",
+                    [
+                      "arn:",
+                      {
+                        "Ref": "AWS::Partition"
+                      },
+                      ":execute-api:",
+                      {
+                        "Ref": "AWS::Region"
+                      },
+                      ":",
+                      {
+                        "Ref": "AWS::AccountId"
+                      },
+                      ":",
+                      {
+                        "Ref": "HttpApi"
+                      },
+                      "/*"
+                    ]
+                  ]
+                }
+              }
+            },
+            "HttpApiIntegrationWeb": {
+              "Type": "AWS::ApiGatewayV2::Integration",
+              "Properties": {
+                "ApiId": {
+                  "Ref": "HttpApi"
+                },
+                "IntegrationType": "AWS_PROXY",
+                "IntegrationUri": {
+                  "Fn::GetAtt": [
+                    "WebLambdaFunction",
+                    "Arn"
+                  ]
+                },
+                "PayloadFormatVersion": "2.0",
+                "TimeoutInMillis": 30000
+              }
+            },
+            "HttpApiRouteAny": {
+              "Type": "AWS::ApiGatewayV2::Route",
+              "Properties": {
+                "ApiId": {
+                  "Ref": "HttpApi"
+                },
+                "RouteKey": "ANY /",
+                "Target": {
+                  "Fn::Join": [
+                    "/",
+                    [
+                      "integrations",
+                      {
+                        "Ref": "HttpApiIntegrationWeb"
+                      }
+                    ]
+                  ]
+                }
+              },
+              "DependsOn": "HttpApiIntegrationWeb"
+            },
+            "HttpApiRouteAnyProxyVar": {
+              "Type": "AWS::ApiGatewayV2::Route",
+              "Properties": {
+                "ApiId": {
+                  "Ref": "HttpApi"
+                },
+                "RouteKey": "ANY /{proxy+}",
+                "Target": {
+                  "Fn::Join": [
+                    "/",
+                    [
+                      "integrations",
+                      {
+                        "Ref": "HttpApiIntegrationWeb"
+                      }
+                    ]
+                  ]
+                }
+              },
+              "DependsOn": "HttpApiIntegrationWeb"
+            }
+          },
+          "Outputs": {
+            "ServerlessDeploymentBucketName": {
+              "Value": "serverless-framework-deployments-ap-southeast-2-a8e8157b-b672",
+              "Export": {
+                "Name": "sls-tojero-app-dev-ServerlessDeploymentBucketName"
+              }
+            },
+            "WebLambdaFunctionQualifiedArn": {
+              "Description": "Current Lambda function version",
+              "Value": {
+                "Ref": "WebLambdaVersion60afgB2kN9zekRur9PlMf8TpMlcsIJ899o3ZG3gbU"
+              },
+              "Export": {
+                "Name": "sls-tojero-app-dev-WebLambdaFunctionQualifiedArn"
+              }
+            },
+            "HttpApiId": {
+              "Description": "Id of the HTTP API",
+              "Value": {
+                "Ref": "HttpApi"
+              },
+              "Export": {
+                "Name": "sls-tojero-app-dev-HttpApiId"
+              }
+            },
+            "HttpApiUrl": {
+              "Description": "URL of the HTTP API",
+              "Value": {
+                "Fn::Join": [
+                  "",
+                  [
+                    "https://",
+                    {
+                      "Ref": "HttpApi"
+                    },
+                    ".execute-api.",
+                    {
+                      "Ref": "AWS::Region"
+                    },
+                    ".",
+                    {
+                      "Ref": "AWS::URLSuffix"
+                    }
+                  ]
+                ]
+              },
+              "Export": {
+                "Name": "sls-tojero-app-dev-HttpApiUrl"
+              }
+            }
+          }
+        }
+      },
+      "plugins": [
+        "./vendor/bref/bref",
+        "serverless-domain-manager"
+      ],
+      "custom": {
+        "customDomain": {
+          "domainName": "test5875.app.tojero.com",
+          "basePath": "",
+          "stage": "dev",
+          "apiType": "http",
+          "createRoute53Record": true,
+          "endpointType": "regional",
+          "certificateName": "test5875.app.tojero.com",
+          "autoDomain": true
+        },
+        "bref": {}
+      },
+      "functions": {
+        "web": {
+          "handler": "public/index.php",
+          "timeout": 28,
+          "layers": [
+            "arn:aws:lambda:ap-southeast-2:209497400698:layer:php-82-fpm:39"
+          ],
+          "events": [
+            {
+              "httpApi": {
+                "path": "/",
+                "method": "ANY"
+              },
+              "resolvedMethod": "ANY",
+              "resolvedPath": "/"
+            },
+            {
+              "httpApi": {
+                "path": "/{proxy+}",
+                "method": "ANY"
+              },
+              "resolvedMethod": "ANY",
+              "resolvedPath": "/{proxy+}"
+            }
+          ],
+          "name": "tojero-app-dev-web",
+          "package": {},
+          "memory": 1024,
+          "runtime": "provided.al2023",
+          "vpc": {},
+          "versionLogicalId": "WebLambdaVersion60afgB2kN9zekRur9PlMf8TpMlcsIJ899o3ZG3gbU"
+        }
+      },
+      "package": {
+        "patterns": [
+          "**/*",
+          "!node_modules/**",
+          "!tests/**"
+        ],
+        "artifactsS3KeyDirname": "serverless/tojero-app/dev/code-artifacts",
+        "deploymentBucket": "serverless-framework-deployments-ap-southeast-2-a8e8157b-b672",
+        "artifact": "D:\\Daily Work\\2026\\May2026\\07052026\\serverless\\.serverless\\tojero-app.zip",
+        "artifactDirectoryName": "serverless/tojero-app/dev/1778557541791-2026-05-12T03:45:41.791Z"
+      }
+    },
+    "provider": {
+      "name": "aws",
+      "region": "ap-southeast-2",
+      "runtime": "provided.al2023",
+      "stage": "dev",
+      "vpc": {
+        "securityGroupIds": [
+          "sg-0eb654f1ac2839630"
+        ],
+        "subnetIds": [
+          "subnet-0b5ccedf099dce5f4",
+          "subnet-0ef26de04e98ed43b",
+          "subnet-09f7ba5988792695c"
+        ]
+      },
+      "environment": {
+        "APP_ENV": "production",
+        "APP_KEY": "base64:vTNQtxZFk3AFp64L2o/voYiH8H6vlPLf216Rxa1LvQ4=",
+        "APP_DEBUG": "false",
+        "APP_URL": "https://p7o3pnp3c7.execute-api.ap-southeast-2.amazonaws.com",
+        "DB_CONNECTION": "mysql",
+        "DB_HOST": "tojerodb.c1ucks2owrt4.ap-southeast-2.rds.amazonaws.com",
+        "DB_PORT": "3306",
+        "DB_DATABASE": "serverless_tojero",
+        "DB_USERNAME": "root",
+        "DB_PASSWORD": "<REDACTED>",
+        "CACHE_DRIVER": "array",
+        "SESSION_DRIVER": "cookie",
+        "QUEUE_CONNECTION": "sync",
+        "FILESYSTEM_DRIVER": "s3",
+        "LOG_CHANNEL": "stderr"
+      },
+      "versionFunctions": true,
+      "compiledCloudFormationTemplate": {
+        "AWSTemplateFormatVersion": "2010-09-09",
+        "Description": "The AWS CloudFormation template for this Serverless application",
+        "Resources": {
+          "WebLogGroup": {
+            "Type": "AWS::Logs::LogGroup",
+            "Properties": {
+              "LogGroupName": "/aws/lambda/tojero-app-dev-web"
+            }
+          },
+          "IamRoleLambdaExecution": {
+            "Type": "AWS::IAM::Role",
+            "Properties": {
+              "AssumeRolePolicyDocument": {
+                "Version": "2012-10-17",
+                "Statement": [
+                  {
+                    "Effect": "Allow",
+                    "Principal": {
+                      "Service": [
+                        "lambda.amazonaws.com"
+                      ]
+                    },
+                    "Action": [
+                      "sts:AssumeRole"
+                    ]
+                  }
+                ]
+              },
+              "Policies": [
+                {
+                  "PolicyName": {
+                    "Fn::Join": [
+                      "-",
+                      [
+                        "tojero-app",
+                        "dev",
+                        "lambda"
+                      ]
+                    ]
+                  },
+                  "PolicyDocument": {
+                    "Version": "2012-10-17",
+                    "Statement": [
+                      {
+                        "Effect": "Allow",
+                        "Action": [
+                          "logs:CreateLogStream",
+                          "logs:CreateLogGroup",
+                          "logs:TagResource"
+                        ],
+                        "Resource": [
+                          {
+                            "Fn::Sub": "arn:${AWS::Partition}:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/lambda/tojero-app-dev*:*"
+                          }
+                        ]
+                      },
+                      {
+                        "Effect": "Allow",
+                        "Action": [
+                          "logs:PutLogEvents"
+                        ],
+                        "Resource": [
+                          {
+                            "Fn::Sub": "arn:${AWS::Partition}:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/lambda/tojero-app-dev*:*:*"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ],
+              "Path": "/",
+              "RoleName": {
+                "Fn::Join": [
+                  "-",
+                  [
+                    "tojero-app",
+                    "dev",
+                    {
+                      "Ref": "AWS::Region"
+                    },
+                    "lambdaRole"
+                  ]
+                ]
+              },
+              "ManagedPolicyArns": [
+                {
+                  "Fn::Join": [
+                    "",
+                    [
+                      "arn:",
+                      {
+                        "Ref": "AWS::Partition"
+                      },
+                      ":iam::aws:policy/service-role/AWSLambdaVPCAccessExecutionRole"
+                    ]
+                  ]
+                }
+              ]
+            }
+          },
+          "WebLambdaFunction": {
+            "Type": "AWS::Lambda::Function",
+            "Properties": {
+              "Code": {
+                "S3Bucket": "serverless-framework-deployments-ap-southeast-2-a8e8157b-b672",
+                "S3Key": "serverless/tojero-app/dev/1778557541791-2026-05-12T03:45:41.791Z/tojero-app.zip"
+              },
+              "Handler": "public/index.php",
+              "Runtime": "provided.al2023",
+              "FunctionName": "tojero-app-dev-web",
+              "MemorySize": 1024,
+              "Timeout": 28,
+              "Environment": {
+                "Variables": {
+                  "APP_ENV": "production",
+                  "APP_KEY": "base64:vTNQtxZFk3AFp64L2o/voYiH8H6vlPLf216Rxa1LvQ4=",
+                  "APP_DEBUG": "false",
+                  "APP_URL": "https://p7o3pnp3c7.execute-api.ap-southeast-2.amazonaws.com",
+                  "DB_CONNECTION": "mysql",
+                  "DB_HOST": "tojerodb.c1ucks2owrt4.ap-southeast-2.rds.amazonaws.com",
+                  "DB_PORT": "3306",
+                  "DB_DATABASE": "serverless_tojero",
+                  "DB_USERNAME": "root",
+                  "DB_PASSWORD": "<REDACTED>",
+                  "CACHE_DRIVER": "array",
+                  "SESSION_DRIVER": "cookie",
+                  "QUEUE_CONNECTION": "sync",
+                  "FILESYSTEM_DRIVER": "s3",
+                  "LOG_CHANNEL": "stderr"
+                }
+              },
+              "Role": {
+                "Fn::GetAtt": [
+                  "IamRoleLambdaExecution",
+                  "Arn"
+                ]
+              },
+              "VpcConfig": {
+                "SecurityGroupIds": [
+                  "sg-0eb654f1ac2839630"
+                ],
+                "SubnetIds": [
+                  "subnet-0b5ccedf099dce5f4",
+                  "subnet-0ef26de04e98ed43b",
+                  "subnet-09f7ba5988792695c"
+                ]
+              },
+              "Layers": [
+                "arn:aws:lambda:ap-southeast-2:209497400698:layer:php-82-fpm:39"
+              ]
+            },
+            "DependsOn": [
+              "WebLogGroup"
+            ]
+          },
+          "WebLambdaVersion60afgB2kN9zekRur9PlMf8TpMlcsIJ899o3ZG3gbU": {
+            "Type": "AWS::Lambda::Version",
+            "DeletionPolicy": "Retain",
+            "Properties": {
+              "FunctionName": {
+                "Ref": "WebLambdaFunction"
+              },
+              "CodeSha256": "yhcU97Th6vQ/lkcALSfxeig+bCyQREAeX1C+1RN7c1k="
+            }
+          },
+          "HttpApi": {
+            "Type": "AWS::ApiGatewayV2::Api",
+            "Properties": {
+              "Name": "dev-tojero-app",
+              "ProtocolType": "HTTP"
+            }
+          },
+          "HttpApiStage": {
+            "Type": "AWS::ApiGatewayV2::Stage",
+            "Properties": {
+              "ApiId": {
+                "Ref": "HttpApi"
+              },
+              "StageName": "$default",
+              "AutoDeploy": true,
+              "DefaultRouteSettings": {
+                "DetailedMetricsEnabled": false
+              }
+            }
+          },
+          "WebLambdaPermissionHttpApi": {
+            "Type": "AWS::Lambda::Permission",
+            "Properties": {
+              "FunctionName": {
+                "Fn::GetAtt": [
+                  "WebLambdaFunction",
+                  "Arn"
+                ]
+              },
+              "Action": "lambda:InvokeFunction",
+              "Principal": "apigateway.amazonaws.com",
+              "SourceArn": {
+                "Fn::Join": [
+                  "",
+                  [
+                    "arn:",
+                    {
+                      "Ref": "AWS::Partition"
+                    },
+                    ":execute-api:",
+                    {
+                      "Ref": "AWS::Region"
+                    },
+                    ":",
+                    {
+                      "Ref": "AWS::AccountId"
+                    },
+                    ":",
+                    {
+                      "Ref": "HttpApi"
+                    },
+                    "/*"
+                  ]
+                ]
+              }
+            }
+          },
+          "HttpApiIntegrationWeb": {
+            "Type": "AWS::ApiGatewayV2::Integration",
+            "Properties": {
+              "ApiId": {
+                "Ref": "HttpApi"
+              },
+              "IntegrationType": "AWS_PROXY",
+              "IntegrationUri": {
+                "Fn::GetAtt": [
+                  "WebLambdaFunction",
+                  "Arn"
+                ]
+              },
+              "PayloadFormatVersion": "2.0",
+              "TimeoutInMillis": 30000
+            }
+          },
+          "HttpApiRouteAny": {
+            "Type": "AWS::ApiGatewayV2::Route",
+            "Properties": {
+              "ApiId": {
+                "Ref": "HttpApi"
+              },
+              "RouteKey": "ANY /",
+              "Target": {
+                "Fn::Join": [
+                  "/",
+                  [
+                    "integrations",
+                    {
+                      "Ref": "HttpApiIntegrationWeb"
+                    }
+                  ]
+                ]
+              }
+            },
+            "DependsOn": "HttpApiIntegrationWeb"
+          },
+          "HttpApiRouteAnyProxyVar": {
+            "Type": "AWS::ApiGatewayV2::Route",
+            "Properties": {
+              "ApiId": {
+                "Ref": "HttpApi"
+              },
+              "RouteKey": "ANY /{proxy+}",
+              "Target": {
+                "Fn::Join": [
+                  "/",
+                  [
+                    "integrations",
+                    {
+                      "Ref": "HttpApiIntegrationWeb"
+                    }
+                  ]
+                ]
+              }
+            },
+            "DependsOn": "HttpApiIntegrationWeb"
+          }
+        },
+        "Outputs": {
+          "ServerlessDeploymentBucketName": {
+            "Value": "serverless-framework-deployments-ap-southeast-2-a8e8157b-b672",
+            "Export": {
+              "Name": "sls-tojero-app-dev-ServerlessDeploymentBucketName"
+            }
+          },
+          "WebLambdaFunctionQualifiedArn": {
+            "Description": "Current Lambda function version",
+            "Value": {
+              "Ref": "WebLambdaVersion60afgB2kN9zekRur9PlMf8TpMlcsIJ899o3ZG3gbU"
+            },
+            "Export": {
+              "Name": "sls-tojero-app-dev-WebLambdaFunctionQualifiedArn"
+            }
+          },
+          "HttpApiId": {
+            "Description": "Id of the HTTP API",
+            "Value": {
+              "Ref": "HttpApi"
+            },
+            "Export": {
+              "Name": "sls-tojero-app-dev-HttpApiId"
+            }
+          },
+          "HttpApiUrl": {
+            "Description": "URL of the HTTP API",
+            "Value": {
+              "Fn::Join": [
+                "",
+                [
+                  "https://",
+                  {
+                    "Ref": "HttpApi"
+                  },
+                  ".execute-api.",
+                  {
+                    "Ref": "AWS::Region"
+                  },
+                  ".",
+                  {
+                    "Ref": "AWS::URLSuffix"
+                  }
+                ]
+              ]
+            },
+            "Export": {
+              "Name": "sls-tojero-app-dev-HttpApiUrl"
+            }
+          }
+        }
+      }
+    },
+    "dashboard": {
+      "isEnabledForService": false,
+      "requiredAuthentication": false,
+      "orgFeaturesInUse": null,
+      "orgObservabilityIntegrations": null,
+      "serviceAppId": null,
+      "serviceProvider": null,
+      "instanceParameters": null
+    },
+    "serviceRawFile": "service: tojero-app\n\nprovider:\n  name: aws\n  region: ap-southeast-2\n  runtime: provided.al2023\n  stage: dev\n\n  vpc:\n    securityGroupIds:\n      - sg-0eb654f1ac2839630\n    subnetIds:\n      - subnet-0b5ccedf099dce5f4\n      - subnet-0ef26de04e98ed43b\n      - subnet-09f7ba5988792695c\n\n  environment:\n    APP_ENV: production\n    APP_KEY: base64:vTNQtxZFk3AFp64L2o/voYiH8H6vlPLf216Rxa1LvQ4=\n    APP_DEBUG: false\n    APP_URL: https://p7o3pnp3c7.execute-api.ap-southeast-2.amazonaws.com\n\n    DB_CONNECTION: mysql\n    DB_HOST: tojerodb.c1ucks2owrt4.ap-southeast-2.rds.amazonaws.com\n    DB_PORT: 3306\n    DB_DATABASE: serverless_tojero\n    DB_USERNAME: root\n    DB_PASSWORD: '!2541Tojero'\n\n    CACHE_DRIVER: array\n    SESSION_DRIVER: cookie\n    QUEUE_CONNECTION: sync\n    FILESYSTEM_DRIVER: s3\n    LOG_CHANNEL: stderr\n\nplugins:\n  - ./vendor/bref/bref\n  - serverless-domain-manager\n\ncustom:\n  customDomain:\n    domainName: test5875.app.tojero.com\n    basePath: ''\n    stage: dev\n    apiType: http\n    createRoute53Record: true\n    endpointType: regional\n    certificateName: \"test5875.app.tojero.com\"\n    autoDomain: true\n\nfunctions:\n  web:\n    handler: public/index.php\n    timeout: 28\n    layers:\n      - ${bref:layer.php-82-fpm}\n\n    events:\n      - httpApi:\n          path: /\n          method: ANY\n      - httpApi:\n          path: /{proxy+}\n          method: ANY\n\npackage:\n  patterns:\n    - '**/*'\n    - '!node_modules/**'\n    - '!tests/**'",
+    "command": [
+      "deploy"
+    ],
+    "options": {},
+    "orgId": "34019690-4369-4c7a-a474-ce5453752995",
+    "orgName": "serverlesslaravel",
+    "userId": "wzpYP2BhgFG9fQvNSM",
+    "userName": "serverlesslaravel",
+    "serviceProviderAwsAccountId": "590183871874",
+    "serviceProviderAwsCfStackName": "tojero-app-dev",
+    "serviceProviderAwsCfStackId": "arn:aws:cloudformation:ap-southeast-2:590183871874:stack/tojero-app-dev/e5c137e0-4a8f-11f1-9f08-0af1644f16c7",
+    "serviceProviderAwsCfStackCreated": "2026-05-08T03:42:12.178Z",
+    "serviceProviderAwsCfStackUpdated": "2026-05-12T03:40:25.189Z",
+    "serviceProviderAwsCfStackStatus": "UPDATE_COMPLETE",
+    "serviceProviderAwsCfStackOutputs": [
+      {
+        "OutputKey": "DomainNameHttp",
+        "OutputValue": "test5875.app.tojero.com",
+        "ExportName": "sls-tojero-app-dev-DomainNameHttp"
+      },
+      {
+        "OutputKey": "HostedZoneIdHttp",
+        "OutputValue": "Z2RPCDW04V8134",
+        "ExportName": "sls-tojero-app-dev-HostedZoneIdHttp"
+      },
+      {
+        "OutputKey": "WebLambdaFunctionQualifiedArn",
+        "OutputValue": "arn:aws:lambda:ap-southeast-2:590183871874:function:tojero-app-dev-web:75",
+        "Description": "Current Lambda function version",
+        "ExportName": "sls-tojero-app-dev-WebLambdaFunctionQualifiedArn"
+      },
+      {
+        "OutputKey": "HttpApiId",
+        "OutputValue": "p7o3pnp3c7",
+        "Description": "Id of the HTTP API",
+        "ExportName": "sls-tojero-app-dev-HttpApiId"
+      },
+      {
+        "OutputKey": "DistributionDomainNameHttp",
+        "OutputValue": "d-g4dchq9du2.execute-api.ap-southeast-2.amazonaws.com",
+        "ExportName": "sls-tojero-app-dev-DistributionDomainNameHttp"
+      },
+      {
+        "OutputKey": "ServerlessDeploymentBucketName",
+        "OutputValue": "serverless-framework-deployments-ap-southeast-2-a8e8157b-b672",
+        "ExportName": "sls-tojero-app-dev-ServerlessDeploymentBucketName"
+      },
+      {
+        "OutputKey": "HttpApiUrl",
+        "OutputValue": "https://p7o3pnp3c7.execute-api.ap-southeast-2.amazonaws.com",
+        "Description": "URL of the HTTP API",
+        "ExportName": "sls-tojero-app-dev-HttpApiUrl"
+      }
+    ],
+    "compiledCloudFormationTemplate": {
+      "AWSTemplateFormatVersion": "2010-09-09",
+      "Description": "The AWS CloudFormation template for this Serverless application",
+      "Resources": {
+        "WebLogGroup": {
+          "Type": "AWS::Logs::LogGroup",
+          "Properties": {
+            "LogGroupName": "/aws/lambda/tojero-app-dev-web"
+          }
+        },
+        "IamRoleLambdaExecution": {
+          "Type": "AWS::IAM::Role",
+          "Properties": {
+            "AssumeRolePolicyDocument": {
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Effect": "Allow",
+                  "Principal": {
+                    "Service": [
+                      "lambda.amazonaws.com"
+                    ]
+                  },
+                  "Action": [
+                    "sts:AssumeRole"
+                  ]
+                }
+              ]
+            },
+            "Policies": [
+              {
+                "PolicyName": {
+                  "Fn::Join": [
+                    "-",
+                    [
+                      "tojero-app",
+                      "dev",
+                      "lambda"
+                    ]
+                  ]
+                },
+                "PolicyDocument": {
+                  "Version": "2012-10-17",
+                  "Statement": [
+                    {
+                      "Effect": "Allow",
+                      "Action": [
+                        "logs:CreateLogStream",
+                        "logs:CreateLogGroup",
+                        "logs:TagResource"
+                      ],
+                      "Resource": [
+                        {
+                          "Fn::Sub": "arn:${AWS::Partition}:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/lambda/tojero-app-dev*:*"
+                        }
+                      ]
+                    },
+                    {
+                      "Effect": "Allow",
+                      "Action": [
+                        "logs:PutLogEvents"
+                      ],
+                      "Resource": [
+                        {
+                          "Fn::Sub": "arn:${AWS::Partition}:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/lambda/tojero-app-dev*:*:*"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ],
+            "Path": "/",
+            "RoleName": {
+              "Fn::Join": [
+                "-",
+                [
+                  "tojero-app",
+                  "dev",
+                  {
+                    "Ref": "AWS::Region"
+                  },
+                  "lambdaRole"
+                ]
+              ]
+            },
+            "ManagedPolicyArns": [
+              {
+                "Fn::Join": [
+                  "",
+                  [
+                    "arn:",
+                    {
+                      "Ref": "AWS::Partition"
+                    },
+                    ":iam::aws:policy/service-role/AWSLambdaVPCAccessExecutionRole"
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        "WebLambdaFunction": {
+          "Type": "AWS::Lambda::Function",
+          "Properties": {
+            "Code": {
+              "S3Bucket": "serverless-framework-deployments-ap-southeast-2-a8e8157b-b672",
+              "S3Key": "serverless/tojero-app/dev/1778557541791-2026-05-12T03:45:41.791Z/tojero-app.zip"
+            },
+            "Handler": "public/index.php",
+            "Runtime": "provided.al2023",
+            "FunctionName": "tojero-app-dev-web",
+            "MemorySize": 1024,
+            "Timeout": 28,
+            "Environment": {
+              "Variables": {
+                "APP_ENV": "production",
+                "APP_KEY": "base64:vTNQtxZFk3AFp64L2o/voYiH8H6vlPLf216Rxa1LvQ4=",
+                "APP_DEBUG": "false",
+                "APP_URL": "https://p7o3pnp3c7.execute-api.ap-southeast-2.amazonaws.com",
+                "DB_CONNECTION": "mysql",
+                "DB_HOST": "tojerodb.c1ucks2owrt4.ap-southeast-2.rds.amazonaws.com",
+                "DB_PORT": "3306",
+                "DB_DATABASE": "serverless_tojero",
+                "DB_USERNAME": "root",
+                "DB_PASSWORD": "<REDACTED>",
+                "CACHE_DRIVER": "array",
+                "SESSION_DRIVER": "cookie",
+                "QUEUE_CONNECTION": "sync",
+                "FILESYSTEM_DRIVER": "s3",
+                "LOG_CHANNEL": "stderr"
+              }
+            },
+            "Role": {
+              "Fn::GetAtt": [
+                "IamRoleLambdaExecution",
+                "Arn"
+              ]
+            },
+            "VpcConfig": {
+              "SecurityGroupIds": [
+                "sg-0eb654f1ac2839630"
+              ],
+              "SubnetIds": [
+                "subnet-0b5ccedf099dce5f4",
+                "subnet-0ef26de04e98ed43b",
+                "subnet-09f7ba5988792695c"
+              ]
+            },
+            "Layers": [
+              "arn:aws:lambda:ap-southeast-2:209497400698:layer:php-82-fpm:39"
+            ]
+          },
+          "DependsOn": [
+            "WebLogGroup"
+          ]
+        },
+        "WebLambdaVersion60afgB2kN9zekRur9PlMf8TpMlcsIJ899o3ZG3gbU": {
+          "Type": "AWS::Lambda::Version",
+          "DeletionPolicy": "Retain",
+          "Properties": {
+            "FunctionName": {
+              "Ref": "WebLambdaFunction"
+            },
+            "CodeSha256": "yhcU97Th6vQ/lkcALSfxeig+bCyQREAeX1C+1RN7c1k="
+          }
+        },
+        "HttpApi": {
+          "Type": "AWS::ApiGatewayV2::Api",
+          "Properties": {
+            "Name": "dev-tojero-app",
+            "ProtocolType": "HTTP"
+          }
+        },
+        "HttpApiStage": {
+          "Type": "AWS::ApiGatewayV2::Stage",
+          "Properties": {
+            "ApiId": {
+              "Ref": "HttpApi"
+            },
+            "StageName": "$default",
+            "AutoDeploy": true,
+            "DefaultRouteSettings": {
+              "DetailedMetricsEnabled": false
+            }
+          }
+        },
+        "WebLambdaPermissionHttpApi": {
+          "Type": "AWS::Lambda::Permission",
+          "Properties": {
+            "FunctionName": {
+              "Fn::GetAtt": [
+                "WebLambdaFunction",
+                "Arn"
+              ]
+            },
+            "Action": "lambda:InvokeFunction",
+            "Principal": "apigateway.amazonaws.com",
+            "SourceArn": {
+              "Fn::Join": [
+                "",
+                [
+                  "arn:",
+                  {
+                    "Ref": "AWS::Partition"
+                  },
+                  ":execute-api:",
+                  {
+                    "Ref": "AWS::Region"
+                  },
+                  ":",
+                  {
+                    "Ref": "AWS::AccountId"
+                  },
+                  ":",
+                  {
+                    "Ref": "HttpApi"
+                  },
+                  "/*"
+                ]
+              ]
+            }
+          }
+        },
+        "HttpApiIntegrationWeb": {
+          "Type": "AWS::ApiGatewayV2::Integration",
+          "Properties": {
+            "ApiId": {
+              "Ref": "HttpApi"
+            },
+            "IntegrationType": "AWS_PROXY",
+            "IntegrationUri": {
+              "Fn::GetAtt": [
+                "WebLambdaFunction",
+                "Arn"
+              ]
+            },
+            "PayloadFormatVersion": "2.0",
+            "TimeoutInMillis": 30000
+          }
+        },
+        "HttpApiRouteAny": {
+          "Type": "AWS::ApiGatewayV2::Route",
+          "Properties": {
+            "ApiId": {
+              "Ref": "HttpApi"
+            },
+            "RouteKey": "ANY /",
+            "Target": {
+              "Fn::Join": [
+                "/",
+                [
+                  "integrations",
+                  {
+                    "Ref": "HttpApiIntegrationWeb"
+                  }
+                ]
+              ]
+            }
+          },
+          "DependsOn": "HttpApiIntegrationWeb"
+        },
+        "HttpApiRouteAnyProxyVar": {
+          "Type": "AWS::ApiGatewayV2::Route",
+          "Properties": {
+            "ApiId": {
+              "Ref": "HttpApi"
+            },
+            "RouteKey": "ANY /{proxy+}",
+            "Target": {
+              "Fn::Join": [
+                "/",
+                [
+                  "integrations",
+                  {
+                    "Ref": "HttpApiIntegrationWeb"
+                  }
+                ]
+              ]
+            }
+          },
+          "DependsOn": "HttpApiIntegrationWeb"
+        }
+      },
+      "Outputs": {
+        "ServerlessDeploymentBucketName": {
+          "Value": "serverless-framework-deployments-ap-southeast-2-a8e8157b-b672",
+          "Export": {
+            "Name": "sls-tojero-app-dev-ServerlessDeploymentBucketName"
+          }
+        },
+        "WebLambdaFunctionQualifiedArn": {
+          "Description": "Current Lambda function version",
+          "Value": {
+            "Ref": "WebLambdaVersion60afgB2kN9zekRur9PlMf8TpMlcsIJ899o3ZG3gbU"
+          },
+          "Export": {
+            "Name": "sls-tojero-app-dev-WebLambdaFunctionQualifiedArn"
+          }
+        },
+        "HttpApiId": {
+          "Description": "Id of the HTTP API",
+          "Value": {
+            "Ref": "HttpApi"
+          },
+          "Export": {
+            "Name": "sls-tojero-app-dev-HttpApiId"
+          }
+        },
+        "HttpApiUrl": {
+          "Description": "URL of the HTTP API",
+          "Value": {
+            "Fn::Join": [
+              "",
+              [
+                "https://",
+                {
+                  "Ref": "HttpApi"
+                },
+                ".execute-api.",
+                {
+                  "Ref": "AWS::Region"
+                },
+                ".",
+                {
+                  "Ref": "AWS::URLSuffix"
+                }
+              ]
+            ]
+          },
+          "Export": {
+            "Name": "sls-tojero-app-dev-HttpApiUrl"
+          }
+        },
+        "DomainNameHttp": {
+          "Value": "test5875.app.tojero.com",
+          "Export": {
+            "Name": "sls-tojero-app-dev-DomainNameHttp"
+          }
+        },
+        "DistributionDomainNameHttp": {
+          "Value": "d-g4dchq9du2.execute-api.ap-southeast-2.amazonaws.com",
+          "Export": {
+            "Name": "sls-tojero-app-dev-DistributionDomainNameHttp"
+          }
+        },
+        "HostedZoneIdHttp": {
+          "Value": "Z2RPCDW04V8134",
+          "Export": {
+            "Name": "sls-tojero-app-dev-HostedZoneIdHttp"
+          }
+        }
+      }
+    }
+  }
+}

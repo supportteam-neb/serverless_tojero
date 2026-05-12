@@ -1,0 +1,13 @@
+{
+    "name": "BoatModule",
+    "alias": "boatmodule",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\BoatModule\\Providers\\BoatModuleServiceProvider"
+    ],
+    "aliases": {},
+    "files": [],
+    "requires": []
+}
